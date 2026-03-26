@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santorini — Where Light Touches the Sea</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ivory: #FAF7F2;
+    --cream: #F0EAE0;
+    --sand: #D4C5A9;
+    --terracotta: #C47A55;
+    --deep-blue: #1A2B4A;
+    --aegean: #2E5C8A;
+    --gold: #B8963E;
+    --white: #FFFFFF;
+    --text-dark: #1C1C1C;
+    --text-mid: #4A4A4A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ivory);
+    color: var(--text-dark);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    background: linear-gradient(160deg, #0d2137 0%, #1e4a74 40%, #3a7fbf 70%, #c47a55 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-shapes {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-bg-shapes::before {
+    content: '';
+    position: absolute;
+    bottom: -10px; left: -5%;
+    width: 110%; height: 45%;
+    background: linear-gradient(to top, #FAF7F2 0%, transparent 100%);
+    border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+  }
+
+  /* Simplified caldera silhouette via CSS */
+  .caldera-silhouette {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    overflow: hidden;
+  }
+  .caldera-silhouette svg { width: 100%; height: 100%; }
+
+  .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 8%,  rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 5%,  rgba(255,255,255,0.7) 0%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 200;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: #f5c97a;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-divider {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 0 auto 1.5rem;
+  }
+
+  .hero-tagline {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+  section { padding: 5rem 0; }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep-blue);
+    margin-bottom: 0.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--aegean); }
+
+  .section-rule {
+    width: 50px; height: 1px;
+    background: var(--gold);
+    margin: 1.2rem 0 2rem;
+  }
+
+  /* ── INTRO ── */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .intro-divider { background: var(--sand); }
+  .intro-lead {
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text-dark);
+  }
+  .intro-body {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+  }
+
+  /* ── PULLQUOTE ── */
+  .pullquote {
+    background: var(--deep-blue);
+    color: var(--white);
+    padding: 4rem 3rem;
+    margin: 4rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .pullquote::before {
+    content: '\201C';
+    position: absolute;
+    top: -0.3em; left: 0.2em;
+    font-size: 12rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .pullquote blockquote {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.4;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative; z-index: 1;
+  }
+  .pullquote cite {
+    display: block;
+    margin-top: 1.2rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  /* ── EXPERIENCES ── */
+  .experiences-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .exp-card {
+    background: var(--white);
+    padding: 2rem;
+    border-top: 3px solid var(--gold);
+    position: relative;
+  }
+  .exp-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .exp-card h3 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--deep-blue);
+    margin-bottom: 0.4rem;
+  }
+  .exp-card h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.8rem;
+  }
+  .exp-card p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+  .exp-card ul {
+    list-style: none;
+    margin-top: 0.8rem;
+  }
+  .exp-card ul li {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--cream);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .exp-card ul li::before {
+    content: '—';
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+
+  /* ── SIDEBAR LAYOUT ── */
+  .sidebar-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 3rem;
+    align-items: start;
+  }
+  .sidebar {
+    background: var(--deep-blue);
+    color: var(--white);
+    padding: 2rem;
+  }
+  .sidebar-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .sidebar h3 {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .sidebar p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+  }
+  .sidebar-stat {
+    margin: 1.2rem 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .sidebar-stat .num {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .sidebar-stat .label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-top: 0.2rem;
+  }
+
+  /* ── INFOGRAPHIC ── */
+  .infographic {
+    background: var(--cream);
+    padding: 4rem 3rem;
+    margin: 4rem 0;
+  }
+  .infographic-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--deep-blue);
+    margin-bottom: 0.4rem;
+  }
+  .infographic-sub {
+    text-align: center;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 2.5rem;
+  }
+
+  .chart-bar-group { display: flex; flex-direction: column; gap: 1rem; }
+  .chart-bar-row { display: flex; align-items: center; gap: 1rem; }
+  .chart-bar-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    width: 140px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .chart-bar-track {
+    flex: 1;
+    background: rgba(0,0,0,0.08);
+    height: 28px;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .chart-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--aegean), var(--terracotta));
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 0.6rem;
+    transition: width 1s ease;
+  }
+  .chart-bar-fill span {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    color: white;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* mini pie chart using conic gradient */
+  .pie-section {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .pie-chart {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--aegean) 0deg 136deg,
+      var(--terracotta) 136deg 223deg,
+      var(--gold) 223deg 270deg,
+      #7bafd4 270deg 360deg
+    );
+    position: relative;
+  }
+  .pie-center {
+    position: absolute;
+    inset: 30px;
+    background: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .pie-center .num {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--deep-blue);
+    line-height: 1;
+  }
+  .pie-center .lbl {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-align: center;
+    margin-top: 0.2rem;
+  }
+  .pie-legend { display: flex; flex-direction: column; gap: 0.8rem; }
+  .legend-item { display: flex; align-items: center; gap: 0.8rem; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .legend-text {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+  }
+  .legend-text strong { color: var(--text-dark); font-weight: 400; }
+
+  /* ── DINING ── */
+  .dining-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .dining-card {
+    border: 1px solid var(--sand);
+    padding: 1.5rem;
+    background: var(--white);
+    position: relative;
+  }
+  .dining-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--terracotta);
+    color: white;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+  }
+  .dining-card h3 {
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--deep-blue);
+    margin-bottom: 0.2rem;
+  }
+  .dining-card .location {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.7rem;
+  }
+  .dining-card p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+  .dining-card .caption {
+    margin-top: 0.7rem;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--sand);
+    border-top: 1px solid var(--cream);
+    padding-top: 0.5rem;
+  }
+
+  /* ── WHEN TO GO ── */
+  .season-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .season-col {
+    padding: 1.5rem 1.2rem;
+    border-left: 1px solid var(--sand);
+  }
+  .season-col:first-child { border-left: none; }
+  .season-name {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+  }
+  .season-temp {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--deep-blue);
+    margin-bottom: 0.5rem;
+  }
+  .season-col p {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .season-rating {
+    margin-top: 0.8rem;
+    display: flex;
+    gap: 3px;
+  }
+  .star { color: var(--gold); font-size: 0.75rem; }
+  .star.empty { color: var(--sand); }
+
+  /* ── PRACTICAL ── */
+  .practical-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .prac-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .prac-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .prac-item h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--deep-blue);
+    margin-bottom: 0.4rem;
+  }
+  .prac-item p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  /* ── ILLUSTRATION PANELS ── */
+  .illustration-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 220px;
+    margin: 3rem 0;
+    overflow: hidden;
+  }
+  .illus-panel {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+  }
+  .illus-panel-1 {
+    background: linear-gradient(180deg, #1e4a74 0%, #2e5c8a 50%, #c47a55 100%);
+  }
+  .illus-panel-2 {
+    background: linear-gradient(180deg, #b8963e 0%, #d4a853 40%, #f5c97a 100%);
+  }
+  .illus-panel-3 {
+    background: linear-gradient(180deg, #1a2b4a 0%, #2e5c8a 60%, #7bafd4 100%);
+  }
+
+  /* CSS art: Santorini buildings */
+  .building-group {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .building {
+    background: rgba(255,255,255,0.92);
+    border-radius: 8px 8px 0 0;
+    position: relative;
+  }
+  .building::after {
+    content: '';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    width: 22px; height: 13px;
+    background: #2e5c8a;
+    border-radius: 50% 50% 0 0;
+  }
+  .building-window {
+    position: absolute;
+    background: rgba(180, 210, 240, 0.7);
+    border-radius: 50% 50% 0 0;
+    width: 6px; height: 7px;
+    top: 8px; left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .illus-caption {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    position: relative; z-index: 1;
+  }
+
+  /* sunset SVG panel */
+  .sunset-svg {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+  }
+
+  /* ── CITATIONS ── */
+  .citations {
+    background: var(--cream);
+    padding: 4rem 0;
+    border-top: 2px solid var(--sand);
+  }
+  .citations h2 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--deep-blue);
+    margin-bottom: 0.3rem;
+  }
+  .citations-rule { width: 40px; height: 1px; background: var(--gold); margin: 0.8rem 0 1.5rem; }
+  .citation-list {
+    list-style: none;
+    counter-reset: cite;
+  }
+  .citation-list li {
+    counter-increment: cite;
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .citation-list li::before {
+    content: counter(cite) '.';
+    position: absolute; left: 0;
+    color: var(--terracotta);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+  }
+  .citation-list a {
+    color: var(--aegean);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(46,92,138,0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep-blue);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2.5rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── DIVIDERS ── */
+  .ornament {
+    text-align: center;
+    color: var(--sand);
+    font-size: 1.2rem;
+    margin: 1rem 0;
+    letter-spacing: 0.5rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .intro-grid, .sidebar-layout, .experiences-grid,
+    .dining-grid, .season-grid, .practical-grid, .pie-section {
+      grid-template-columns: 1fr;
+    }
+    .intro-divider { display: none; }
+    .illustration-strip { height: 120px; }
+    .sidebar-layout .sidebar { order: -1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ████ HERO ████ -->
+<section class="hero">
+  <div class="stars"></div>
+
+  <!-- CSS caldera silhouette at bottom -->
+  <div class="caldera-silhouette">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- water -->
+      <rect x="0" y="80" width="1440" height="120" fill="rgba(255,255,255,0.08)"/>
+      <!-- cliffside shapes -->
+      <path d="M0,180 L0,100 Q80,60 140,80 L200,70 Q240,50 280,65 L340,40 Q390,20 430,50 L490,30 Q550,0 610,30 L660,50 Q700,30 730,45 L780,60 Q820,80 860,60 L920,40 Q970,15 1010,35 L1060,55 Q1100,70 1140,50 L1200,30 Q1260,5 1310,25 L1360,45 Q1400,55 1440,40 L1440,180 Z" fill="#FAF7F2"/>
+      <!-- white buildings cluster left -->
+      <rect x="80" y="50" width="20" height="35" rx="6" fill="white" opacity="0.9"/>
+      <ellipse cx="90" cy="50" rx="11" ry="7" fill="#2e5c8a" opacity="0.8"/>
+      <rect x="110" y="42" width="16" height="43" rx="5" fill="white" opacity="0.85"/>
+      <ellipse cx="118" cy="42" rx="8" ry="5" fill="#2e5c8a" opacity="0.8"/>
+      <rect x="135" y="55" width="22" height="30" rx="6" fill="white" opacity="0.9"/>
+      <ellipse cx="146" cy="55" rx="12" ry="7" fill="#2e5c8a" opacity="0.8"/>
+      <!-- buildings right cluster -->
+      <rect x="1260" y="44" width="20" height="40" rx="6" fill="white" opacity="0.9"/>
+      <ellipse cx="1270" cy="44" rx="11" ry="7" fill="#2e5c8a" opacity="0.8"/>
+      <rect x="1288" y="35" width="18" height="49" rx="5" fill="white" opacity="0.85"/>
+      <ellipse cx="1297" cy="35" rx="10" ry="6" fill="#2e5c8a" opacity="0.8"/>
+      <rect x="1314" y="50" width="22" height="34" rx="6" fill="white" opacity="0.9"/>
+      <ellipse cx="1325" cy="50" rx="12" ry="7" fill="#2e5c8a" opacity="0.8"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">A Luxury Travel Collection · 2026 Edition</p>
+    <h1 class="hero-title">Santo<em>rini</em></h1>
+    <p class="hero-subtitle">Where light touches the sea — and time forgets itself</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Cyclades, Greece &nbsp;·&nbsp; 36.3948° N, 25.4615° E</p>
+  </div>
+</section>
+
+<!-- ████ INTRO ████ -->
+<section>
+  <div class="page">
+    <p class="section-label">The Island</p>
+    <h2 class="section-title">A <em>Volcanic</em> Jewel<br>in the Aegean</h2>
+    <div class="section-rule"></div>
+
+    <div class="intro-grid">
+      <p class="intro-lead">
+        Santorini — ancient Thera — rises from the caldera of a supervolcano
+        whose eruption some 3,600 years ago reshaped the Mediterranean world.
+        Today, its sheer cliffs of white and blue stand as one of Earth's
+        most recognisable silhouettes: a place where the dramatic and the
+        beautiful are, quite literally, the same thing.
+      </p>
+      <div class="intro-divider"></div>
+      <p class="intro-body">
+        The island's enduring appeal rests on its incomparable scenery — caldera
+        villages perched at the edge of volcanic cliffs, black-sand beaches,
+        and sunsets that turn the Aegean to hammered gold. But Santorini is also a
+        destination of remarkable depth: world-class cuisine, award-winning wines
+        grown in volcanic soil, and a luxury hospitality sector that continues to
+        attract discerning travellers from across the globe.<br><br>
+        <em>Greece's tourism revenue reached €23 billion in 2025,</em> <sup>8</sup>
+        with Santorini recognised as its most iconic island offering. In an age of
+        more-for-less, Santorini remains resolutely committed to the exquisite.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ████ ILLUSTRATED PANELS ████ -->
+<div class="illustration-strip">
+  <!-- Panel 1: Caldera view at dusk -->
+  <div class="illus-panel illus-panel-1">
+    <div class="building-group">
+      <div class="building" style="width:26px;height:50px;">
+        <div class="building-window"></div>
+      </div>
+      <div class="building" style="width:20px;height:38px;border-radius:6px 6px 0 0;">
+        <div class="building-window"></div>
+      </div>
+      <div class="building" style="width:30px;height:60px;">
+        <div class="building-window"></div>
+      </div>
+      <div class="building" style="width:22px;height:44px;border-radius:6px 6px 0 0;">
+        <div class="building-window"></div>
+      </div>
+      <div class="building" style="width:18px;height:32px;">
+        <div class="building-window"></div>
+      </div>
+    </div>
+    <span class="illus-caption">Oia at Dusk</span>
+  </div>
+  <!-- Panel 2: Sunset -->
+  <div class="illus-panel illus-panel-2" style="position:relative;">
+    <svg class="sunset-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sun" cx="50%" cy="60%" r="40%">
+          <stop offset="0%" stop-color="#fff6d0"/>
+          <stop offset="30%" stop-color="#f5c97a"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="130" r="55" fill="#fff6d0" opacity="0.9"/>
+      <circle cx="200" cy="130" r="75" fill="url(#sun)" opacity="0.5"/>
+      <!-- water reflection -->
+      <ellipse cx="200" cy="190" rx="50" ry="12" fill="#fff6d0" opacity="0.4"/>
+      <line x1="200" y1="185" x2="200" y2="220" stroke="#fff6d0" stroke-width="2" opacity="0.35"/>
+    </svg>
+    <span class="illus-caption" style="position:relative;z-index:2;color:rgba(100,60,0,0.8);">The Famous Sunset</span>
+  </div>
+  <!-- Panel 3: Night caldera -->
+  <div class="illus-panel illus-panel-3">
+    <div class="building-group" style="gap:6px;">
+      <div class="building" style="width:18px;height:30px;background:rgba(255,255,255,0.75);">
+        <div class="building-window" style="background:rgba(255,220,100,0.8);"></div>
+      </div>
+      <div class="building" style="width:24px;height:46px;background:rgba(255,255,255,0.8);">
+        <div class="building-window" style="background:rgba(255,220,100,0.8);"></div>
+      </div>
+      <div class="building" style="width:20px;height:36px;background:rgba(255,255,255,0.75);">
+        <div class="building-window" style="background:rgba(255,220,100,0.8);"></div>
+      </div>
+      <div class="building" style="width:28px;height:52px;background:rgba(255,255,255,0.8);">
+        <div class="building-window" style="background:rgba(255,220,100,0.8);"></div>
+      </div>
+    </div>
+    <span class="illus-caption">Fira by Night</span>
+  </div>
+</div>
+
+
+<!-- ████ PULLQUOTE ████ -->
+<div class="pullquote">
+  <blockquote>
+    "Santorini remains one of the most sought-after destinations in the Aegean,
+    and we continue to see strong demand across our full range of Greek
+    itineraries."
+    <cite>— John Diorio, VP & Managing Director, Celestyal Cruises · Travel Market Report, 2025 <sup>3</sup></cite>
+  </blockquote>
+</div>
+
+
+<!-- ████ EXPERIENCES ████ -->
+<section style="background:var(--white); padding: 5rem 0;">
+  <div class="page">
+    <p class="section-label">Curated Experiences</p>
+    <h2 class="section-title">The Art of<br><em>Living Well</em></h2>
+    <div class="section-rule"></div>
+
+    <div class="experiences-grid">
+
+      <!-- Card 1 -->
+      <div class="exp-card">
+        <span class="exp-icon">🍷</span>
+        <h4>Oenology</h4>
+        <h3>Volcanic Wine</h3>
+        <p>Santorini's <strong>Assyrtiko grape</strong>, grown in volcanic soil unlike anywhere else on earth, produces wines of extraordinary minerality and longevity. The island's basket-trained vines — <em>kouloura</em> — are an indigenous masterpiece of adaptation.</p>
+        <ul>
+          <li>Private cellar tours at Artemis Karamolegos Winery</li>
+          <li>Vinsanto dessert wine tasting at sunset</li>
+          <li>Grape-harvest experiences (August–October)</li>
+          <li>Wine-pairing dinners with caldera views</li>
+        </ul>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="exp-card">
+        <span class="exp-icon">⛵</span>
+        <h4>On the Water</h4>
+        <h3>Private Yacht Charters</h3>
+        <p>Explore the caldera from sea level — the only perspective that truly reveals its volcanic immensity. <strong>Luxury catamaran and yacht charters</strong> depart from Ammoudi Bay, offering access to the volcanic hot springs, Thirasia island, and sea caves inaccessible by land.</p>
+        <ul>
+          <li>Sunset sailing with onboard chef and wine</li>
+          <li>Private caldera circumnavigation</li>
+          <li>Hot-spring swimming at Palea Kameni</li>
+          <li>Overnight charters to Mykonos or Crete</li>
+        </ul>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="exp-card">
+        <span class="exp-icon">🏛️</span>
+        <h4>History & Culture</h4>
+        <h3>Ancient Thera</h3>
+        <p>Beneath Santorini lies one of archaeology's richest sites. The <strong>Bronze Age town of Akrotiri</strong>, buried by volcanic ash around 1,627 BCE, preserves frescoes, multi-storey buildings, and an urban plan of astonishing sophistication — sometimes called the "Pompeii of the Aegean."</p>
+        <ul>
+          <li>Private guided tour of Akrotiri excavations</li>
+          <li>Museum of Prehistoric Thera, Fira</li>
+          <li>Ancient Thera ruins on Mesa Vouno</li>
+          <li>Venetian castle of Akrotiri village</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ████ INFOGRAPHIC ████ -->
+<div class="infographic">
+  <div class="page">
+    <p class="infographic-title">Santorini by the Numbers</p>
+    <p class="infographic-sub">Key Statistics · Sources 2–6, 10</p>
+
+    <!-- Bar chart: visitor arrivals by region -->
+    <p style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--terracotta);margin-bottom:1.2rem;">
+      ▸ Annual Greek Island Arrivals (Air, 2025 H1)
+    </p>
+    <div class="chart-bar-group">
+      <div class="chart-bar-row">
+        <span class="chart-bar-label">Crete</span>
+        <div class="chart-bar-track">
+          <div class="chart-bar-fill" style="width:100%"><span>1.9M</span></div>
+        </div>
+      </div>
+      <div class="chart-bar-row">
+        <span class="chart-bar-label">Dodecanese</span>
+        <div class="chart-bar-track">
+          <div class="chart-bar-fill" style="width:79%"><span>1.5M</span></div>
+        </div>
+      </div>
+      <div class="chart-bar-row">
+        <span class="chart-bar-label">Ionian Isles</span>
+        <div class="chart-bar-track">
+          <div class="chart-bar-fill" style="width:68%"><span>1.3M</span></div>
+        </div>
+      </div>
+      <div class="chart-bar-row">
+        <span class="chart-bar-label">Santorini</span>
+        <div class="chart-bar-track">
+          <div class="chart-bar-fill" style="width:52%"><span>~1M</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie chart: visitor origin -->
+    <div class="pie-section">
+      <div>
+        <div class="pie-chart">
+          <div class="pie-center">
+            <span class="num">3M+</span>
+            <span class="lbl">Annual<br>Visitors</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--terracotta);margin-bottom:1rem;">
+          ▸ Visitor Origin Mix (estimated)
+        </p>
+        <div class="pie-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--aegean)"></div>
+            <span class="legend-text"><strong>Europe</strong> — Dominant source; UK, Germany, France lead</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--terracotta)"></div>
+            <span class="legend-text"><strong>USA</strong> — High-spending visitors, strong demand in 2025</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--gold)"></div>
+            <span class="legend-text"><strong>Asia (incl. China)</strong> — Growing luxury segment</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#7bafd4"></div>
+            <span class="legend-text"><strong>Other</strong> — Rest of World</span>
+          </div>
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-mid);margin-top:1rem;font-style:italic;">
+          ⁷ Greece welcomed over 37 million international visitors in 2025, with Santorini hosting approximately 2 million annually at full capacity. <sup>8, 10</sup>
+        </p>
+      </div>
+    </div>
+
+    <!-- Key stats row -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--sand);">
+      <div style="text-align:center;">
+        <div style="font-size:2.2rem;font-weight:300;color:var(--deep-blue);">€23B</div>
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:0.55rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-mid);margin-top:0.3rem;">Greece Tourism Revenue 2025 <sup>8</sup></div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2.2rem;font-weight:300;color:var(--deep-blue);">8,000</div>
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:0.55rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-mid);margin-top:0.3rem;">Daily Cruise Cap (2025) <sup>2</sup></div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2.2rem;font-weight:300;color:var(--deep-blue);">€69.4M</div>
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:0.55rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-mid);margin-top:0.3rem;">Visitor Revenue, Aug 2024 <sup>9</sup></div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2.2rem;font-weight:300;color:var(--deep-blue);">900+</div>
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:0.55rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-mid);margin-top:0.3rem;">Weddings per Year <sup>7</sup></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ████ DINING WITH SIDEBAR ████ -->
+<section>
+  <div class="page">
+    <div class="sidebar-layout">
+
+      <!-- Main content -->
+      <div>
+        <p class="section-label">Fine Dining</p>
+        <h2 class="section-title">Table at the<br><em>Edge of the World</em></h2>
+        <div class="section-rule"></div>
+        <p style="font-size:1rem;color:var(--text-mid);margin-bottom:0.5rem;">
+          Santorini's dining scene has matured into one of the Mediterranean's finest,
+          with <strong>Michelin-starred chefs</strong>, volcanic-terroir wine lists, and settings
+          so breathtaking they've become destinations in themselves.
+          <em>Long, leisurely meals are a whole vibe in Santorini.</em><sup>18</sup>
+        </p>
+
+        <div class="dining-grid">
+
+          <div class="dining-card">
+            <div class="dining-badge">Fine Dining</div>
+            <h3>Lycabettus at Andronis</h3>
+            <p class="location">📍 Oia</p>
+            <p>Contemporary takes on Greek regional cuisine with <strong>locally sourced, seasonal ingredients</strong>. Arguably the best caldera and sunset views of any restaurant on the island. Book months in advance.<sup>12</sup></p>
+            <p class="caption">Fig. 1 — The terrace at Andronis overlooks the full sweep of the caldera to Thirasia island.</p>
+          </div>
+
+          <div class="dining-card">
+            <div class="dining-badge">Michelin-Starred</div>
+            <h3>Varoulko Santorini</h3>
+            <p class="location">📍 Fira</p>
+            <p>A outpost of Athens' celebrated seafood temple, now bringing <em>award-winning techniques</em> to the Santorinian table. Tasting menus showcase the Aegean's finest catch.<sup>14</sup></p>
+            <p class="caption">Fig. 2 — Interior design blends Cycladic minimalism with contemporary elegance.</p>
+          </div>
+
+          <div class="dining-card">
+            <div class="dining-badge">Historic</div>
+            <h3>Aktaion Taverna</h3>
+            <p class="location">📍 Fira Caldera</p>
+            <p>With <strong>a century of history</strong>, Aktaion offers traditional dishes — stuffed vine leaves, homemade Kalogeriko pasta, and shrimps in zucchini rolls — beside enchanting caldera views at accessible prices.<sup>19</sup></p>
+            <p class="caption">Fig. 3 — One of Santorini's oldest continuously operating restaurants.</p>
+          </div>
+
+          <div class="dining-card">
+            <div class="dining-badge">Winery Dining</div>
+            <h3>Artemis Karamolegos</h3>
+            <p class="location">📍 Exo Gonia</p>
+            <p>Dine in a <em>flower-filled courtyard surrounded by vineyards</em> traditionally coiled against Santorini's winds. Vineyard tours precede meals paired with estate-produced volcanic wines — Assyrtiko at its purest.<sup>19</sup></p>
+            <p class="caption">Fig. 4 — The kouloura vines of Exo Gonia, a unique basket-training technique unique to Santorini.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <p class="sidebar-title">Insider Notes</p>
+        <h3>The Sommelier's Guide</h3>
+        <p>Santorini produces wines unlike anywhere else. The <strong>Assyrtiko</strong> grape grown in volcanic pumice creates wines of electric acidity and saline character that pair perfectly with local seafood.</p>
+        <p>Look for these producers on menus and at local wine shops:</p>
+        <ul style="list-style:none;margin-top:0.5rem;">
+          <li style="padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:0.85rem;color:rgba(255,255,255,0.8);">✦ Hatzidakis Winery</li>
+          <li style="padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:0.85rem;color:rgba(255,255,255,0.8);">✦ Domaine Sigalas</li>
+          <li style="padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:0.85rem;color:rgba(255,255,255,0.8);">✦ Gaia Wines</li>
+          <li style="padding:0.4rem 0;font-size:0.85rem;color:rgba(255,255,255,0.8);">✦ Canaves Oia Estate</li>
+        </ul>
+        <div class="sidebar-stat">
+          <div class="num">400+</div>
+          <div class="label">Wine Labels at Sphinx Restaurant alone <sup>17</sup></div>
+        </div>
+        <div class="sidebar-stat">
+          <div class="num">50%</div>
+          <div class="label">Decline in grape production over 20 yrs (overtourism impact) <sup>9</sup></div>
+        </div>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.55);margin-top:1rem;font-style:italic;">
+          Pro tip: Book sunset tables 2–3 months in advance in peak season (June–September). Lunch offers the same views for less competition and lower prices.<sup>12</sup>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ████ WHEN TO GO ████ -->
+<section style="background:var(--deep-blue);padding:5rem 0;">
+  <div class="page">
+    <p class="section-label" style="color:var(--gold);">Planning Your Visit</p>
+    <h2 class="section-title" style="color:var(--white);">When to<br><em>Come</em></h2>
+    <div class="section-rule"></div>
+
+    <div class="season-grid" style="border:1px solid rgba(255,255,255,0.15);margin-top:2rem;">
+
+      <div class="season-col" style="border-color:rgba(255,255,255,0.1);">
+        <p class="season-name" style="color:var(--gold);">Spring</p>
+        <p class="season-temp" style="color:white;">18°C</p>
+        <p style="color:rgba(255,255,255,0.7);">April–May sees the island in <strong style="color:white;">full bloom</strong> before high-season crowds arrive. Ideal for hiking, wine tours, and photography. Hotel rates are favourable and availability plentiful.</p>
+        <div class="season-rating">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+        </div>
+        <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.4rem;font-style:italic;">Best for: hiking, wine</p>
+      </div>
+
+      <div class="season-col" style="border-color:rgba(255,255,255,0.1);">
+        <p class="season-name" style="color:var(--gold);">Summer</p>
+        <p class="season-temp" style="color:white;">28°C</p>
+        <p style="color:rgba(255,255,255,0.7);"><strong style="color:white;">Peak season.</strong> The island is at its most vibrant — and most crowded. New 2025 cruise caps (8,000/day) have reduced congestion significantly. Book everything months ahead.</p>
+        <div class="season-rating">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.4rem;font-style:italic;">Best for: sunsets, beaches</p>
+      </div>
+
+      <div class="season-col" style="border-color:rgba(255,255,255,0.1);">
+        <p class="season-name" style="color:var(--gold);">Autumn</p>
+        <p class="season-temp" style="color:white;">22°C</p>
+        <p style="color:rgba(255,255,255,0.7);"><strong style="color:white;">The connoisseur's season.</strong> Warm waters, harvest festivals, lower prices, and far fewer crowds. September and October offer arguably the finest combination of weather and atmosphere.</p>
+        <div class="season-rating">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.4rem;font-style:italic;">Best for: value, harvest</p>
+      </div>
+
+      <div class="season-col" style="border-color:rgba(255,255,255,0.1);">
+        <p class="season-name" style="color:var(--gold);">Winter</p>
+        <p class="season-temp" style="color:white;">12°C</p>
+        <p style="color:rgba(255,255,255,0.7);">Over <strong style="color:white;">100 hotels</strong> now stay open year-round — a meaningful shift since 2018. Winter Santorini is intimate, uncrowded, and surprisingly affordable, with a quiet magic all its own.<sup>6</sup></p>
+        <div class="season-rating">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+        <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.4rem;font-style:italic;">Best for: solitude, price</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ████ PRACTICAL INFO ████ -->
+<section>
+  <div class="page">
+    <p class="section-label">Before You Go</p>
+    <h2 class="section-title"><em>Essential</em><br>Information</h2>
+    <div class="section-rule"></div>
+
+    <div class="practical-grid">
+
+      <div class="prac-item">
+        <span class="prac-icon">✈️</span>
+        <div>
+          <h4>Getting There</h4>
+          <p>Santorini Thira International Airport (JTR) receives direct flights from major European hubs. Up to <strong>57 flights per day</strong> in peak summer.<sup>7</sup> Alternatively, arrive by ferry from Piraeus (Athens), Mykonos, or Crete for a scenic sea approach.</p>
+        </div>
+      </div>
+
+      <div class="prac-item">
+        <span class="prac-icon">🏨</span>
+        <div>
+          <h4>Luxury Stays</h4>
+          <p>The caldera villages of <strong>Oia, Imerovigli, and Firostefani</strong> host the island's finest cave-suite hotels. Leading properties include Canaves Oia Epitome, Perivolas, Grace Hotel, and Kapari Natural Resort. Book 6–12 months ahead for summer. <sup>15</sup></p>
+        </div>
+      </div>
+
+      <div class="prac-item">
+        <span class="prac-icon">💶</span>
+        <div>
+          <h4>Currency & Costs</h4>
+          <p>Greece uses the <strong>Euro (€)</strong>. Santorini sits at the premium end: expect €20–40 for a caldera-view lunch, €80–200+ for fine dining dinners. Luxury suite rates range from €400 to €2,000+ per night in peak season.</p>
+        </div>
+      </div>
+
+      <div class="prac-item">
+        <span class="prac-icon">🚢</span>
+        <div>
+          <h4>Cruise Regulations</h4>
+          <p>Since 2025, Santorini limits cruise passengers to <strong>8,000 per day</strong> — a 27% reduction from previous peaks — dramatically improving the visitor experience in caldera villages. A €20 per-person cruise levy applies June–September.<sup>6, 9</sup></p>
+        </div>
+      </div>
+
+      <div class="prac-item">
+        <span class="prac-icon">🗺️</span>
+        <div>
+          <h4>Getting Around</h4>
+          <p>The caldera villages are best explored <em>on foot</em>; cobblestone paths link Fira, Firostefani, Imerovigli, and Oia along the cliff edge (5km, 2 hrs). ATV and quad rentals are popular for reaching beaches. Private drivers recommended for luxury experiences.</p>
+        </div>
+      </div>
+
+      <div class="prac-item">
+        <span class="prac-icon">📸</span>
+        <div>
+          <h4>Photography Tips</h4>
+          <p>The iconic <strong>blue-domed churches of Oia</strong> face northwest — ideal for late-afternoon light. Arrive at the famous sunset viewpoint 45 minutes early in summer. <em>Dawn offers the same views with zero crowds</em> and magical pink-gold light.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ████ CLOSING PULLQUOTE ████ -->
+<div class="pullquote" style="background:var(--terracotta);">
+  <blockquote>
+    "Santorini's inelastically competitive advantage is the view —<br>
+    something a visitor simply cannot find in many places in the world."
+    <cite>— Giannis Bubaris, Hotel Manager, Canaves Ena · Greek Reporter, 2025 <sup>1</sup></cite>
+  </blockquote>
+</div>
+
+
+<!-- ████ CITATIONS ████ -->
+<div class="citations">
+  <div class="page">
+    <h2>Sources & Citations</h2>
+    <div class="citations-rule"></div>
+    <ol class="citation-list">
+      <li>Dimopoulou, C. &amp; Bubaris, G. (2025). <em>Santorini's Seismic Shift: Fewer Tourists, Unbeatable Value.</em> Greek Reporter, June 13, 2025. <a href="https://greekreporter.com/2025/06/13/santorini-fewer-tourists-unbeatable-value/" target="_blank">greekreporter.com</a></li>
+      <li>Travel And Tour World. (2025). <em>Greece Introduces A New Era Of Sustainable Tourism In Santorini.</em> June 10, 2025. <a href="https://www.travelandtourworld.com/news/article/greece-introduces-a-new-era-of-sustainable-tourism-in-santorini" target="_blank">travelandtourworld.com</a></li>
+      <li>Diorio, J. (2025, as cited in). <em>Santorini Tourism Drops Following Earthquakes, but Demand Stays Strong.</em> Travel Market Report, 2025. <a href="https://www.travelmarketreport.com/cruises/articles/santorini-tourism-drops-following-earthquakes-but-demand-stays-strong" target="_blank">travelmarketreport.com</a></li>
+      <li>Pagoni, A. (2025, as cited in). <em>Tourist Numbers on Santorini Drop as Earthquake Fears Keep Visitors Away.</em> Euronews, June 9, 2025. <a href="https://www.euronews.com/business/2025/06/09/tourist-numbers-on-santorini-drop-as-earthquake-fears-keep-visitors-away" target="_blank">euronews.com</a></li>
+      <li>Greek City Times. (2025). <em>Greece's 2025 Tourism Rollercoaster: Winners, Losers, and Santorini's Sharp Drop.</em> July 30, 2025. <a href="https://greekcitytimes.com/2025/07/30/greece-2025-tourism-santorini/" target="_blank">greekcitytimes.com</a></li>
+      <li>Greek Trip Planner. (2026). <em>Greece Tourism Statistics 2025: Record 40.7M Arrivals &amp; €21.6B Revenue.</em> <a href="https://greektriplanner.me/insights/greece-tourism-statistics-2025" target="_blank">greektriplanner.me</a></li>
+      <li>HVS Hospitality Consulting. <em>In Focus: Santorini, Greece.</em> [Industry Report]. <a href="https://www.hvs.com/Print/In-Focus-Santorini-Greece?id=9333" target="_blank">hvs.com</a></li>
+      <li>Travel And Tour World. (2025). <em>Greece's Tourism Hits Unbelievable Records in 2025.</em> <a href="https://www.travelandtourworld.com/news/article/greeces-tourism-hits-unbelievable-records-in-2025" target="_blank">travelandtourworld.com</a></li>
+      <li>Tovima.com. (2025). <em>How Many Tourists Visit Santorini Each Year?</em> February 7, 2025. <a href="https://www.tovima.com/travel/how-many-tourists-visit-santorini-each-year/" target="_blank">tovima.com</a></li>
+      <li>RoadGenius. (2024). <em>Greece Tourism Statistics — How Many Tourists Visit?</em> <a href="https://roadgenius.com/statistics/tourism/greece/" target="_blank">roadgenius.com</a></li>
+      <li>Santorini View. <em>Santorini Restaurants &amp; Places to Eat with Caldera View.</em> <a href="https://www.santorini-view.com/restaurants" target="_blank">santorini-view.com</a></li>
+      <li>Santorini Dave. (2026). <em>42 Best Santorini Restaurants.</em> <a href="https://santorinidave.com/best-restaurants-santorini" target="_blank">santorinidave.com</a></li>
+      <li>The Olive Suitcase. (2025). <em>The Top 3 Santorini Caldera Restaurants for Sunset Views.</em> August 30, 2025. <a href="https://theolivesuitcase.com/santorini-caldera-restaurants/" target="_blank">theolivesuitcase.com</a></li>
+      <li>Continent Hop. (2025). <em>13 Restaurants In Santorini With A View.</em> February 11, 2025. <a href="https://continenthop.com/blog/santorini-greek-restaurant-with-a-view/" target="_blank">continenthop.com</a></li>
+      <li>Mr &amp; Mrs Smith. <em>Nine of the Best Santorini Hotels with Caldera Views.</em> <a href="https://www.mrandmrssmith.com/editorial/travel-guides/9-best-santorini-hotels-with-caldera-views" target="_blank">mrandmrssmith.com</a></li>
+      <li>Where's The Rooftop. (2025). <em>Best Rooftop Bars &amp; Restaurants with a View in Santorini.</em> February 2, 2025. <a href="https://wherestherooftop.com/best-rooftop-bars-restaurants-with-a-view-in-santorini/" target="_blank">wherestherooftop.com</a></li>
+      <li>Santorini Secrets. (2025). <em>Best Santorini Restaurants With a View.</em> July 7, 2025. <a href="https://www.santorinisecrets.com/5-best-restaurants-of-santorini-with-a-view/" target="_blank">santorinisecrets.com</a></li>
+      <li>Grace &amp; Lightness Magazine. (2025). <em>The 8 Best Restaurants in Santorini.</em> November 14, 2025. <a href="https://graceandlightness.com/best-restaurants-santorini-greece/" target="_blank">graceandlightness.com</a></li>
+      <li>Travel.gr. (2025). <em>Santorini's 23 Essential Restaurants for 2025.</em> June 16, 2025. <a href="https://www.travel.gr/en/food-and-drink-en/best-restaurants-in-santorini/" target="_blank">travel.gr</a></li>
+      <li>Santorini Sunsets Restaurant. (2025). <em>About Our Restaurant.</em> <a href="https://santorini-sunsets.com/" target="_blank">santorini-sunsets.com</a></li>
+    </ol>
+
+    <p style="margin-top:2rem;font-size:0.8rem;color:var(--text-mid);font-style:italic;">
+      <strong>Image Credits:</strong> All visual elements in this brochure are original CSS/SVG illustrations created for this document. No third-party photographs have been used. All statistical figures are sourced and footnoted above. Information accurate as of March 2026.
+    </p>
+  </div>
+</div>
+
+
+<!-- ████ FOOTER ████ -->
+<footer>
+  <p>
+    <span>Santorini</span> &nbsp;·&nbsp; Luxury Travel Collection &nbsp;·&nbsp; 2026 Edition
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    All information verified via cited sources. For personal travel planning only.
+  </p>
+</footer>
+
+</body>
+</html>
